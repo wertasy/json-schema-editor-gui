@@ -17,6 +17,13 @@ pub mod bridge;
 mod render;
 mod sheets;
 
+/// The app's UI set: what the nsh runners mount (the root `App` plus the
+/// base components they bring themselves).
+#[nsh_core::prelude::native_module("jse/native")]
+fn native(registry: &mut nsh_core::prelude::Registry) {
+    registry.register::<App>();
+}
+
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::Mutex;
