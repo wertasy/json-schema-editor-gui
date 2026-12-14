@@ -60,7 +60,9 @@ jobs:
             echo "$HOME/.nsh/bin" >> "$GITHUB_PATH"
           fi
       - name: Linux build dependencies
-        if: matrix.target == 'linux'
+        # The ubuntu android job runs the describe build for the linux host,
+        # which pulls the same GTK stack.
+        if: matrix.os == 'ubuntu-latest'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libgtk-4-dev clang \
