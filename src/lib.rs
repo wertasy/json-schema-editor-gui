@@ -23,15 +23,15 @@ use std::sync::Mutex;
 
 use nsh_base::theme;
 use nsh_core::element::desktop::window as app_window;
+use nsh_core::prelude::IntoElement;
+use nsh_core::prelude::ListLayout;
+use nsh_core::prelude::ParentElement;
+use nsh_core::prelude::Styled;
 use nsh_core::prelude::on_back_press;
 use nsh_core::prelude::px;
 use nsh_core::prelude::view;
 use nsh_core::prelude::virtual_list;
 use nsh_core::prelude::when;
-use nsh_core::prelude::IntoElement;
-use nsh_core::prelude::ListLayout;
-use nsh_core::prelude::ParentElement;
-use nsh_core::prelude::Styled;
 
 pub use bridge::{Bridge, OpenFn, SharedOutcome};
 
