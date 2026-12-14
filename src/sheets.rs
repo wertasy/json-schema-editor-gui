@@ -203,7 +203,7 @@ fn sheet_body(ed: Rc<Bridge>) -> impl IntoElement {
         let Some(s) = ed.sheet().get() else {
             return view();
         };
-        let body = match s {
+        match s {
             SheetView::Edit { .. } => sheet_arm(edit_sheet(ed.clone(), s)),
             SheetView::Text { .. } => sheet_arm(text_sheet(ed.clone(), s)),
             SheetView::Add { .. } => sheet_arm(add_sheet(ed.clone(), s)),
@@ -212,8 +212,7 @@ fn sheet_body(ed: Rc<Bridge>) -> impl IntoElement {
                 sheet_arm(list_sheet(ed.clone(), s))
             }
             SheetView::Errs { .. } => sheet_arm(errs_sheet(ed.clone(), s)),
-        };
-        body
+        }
     })
 }
 

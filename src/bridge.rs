@@ -104,6 +104,12 @@ impl std::fmt::Debug for Views {
     }
 }
 
+impl Default for Views {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Views {
     /// Creates the handles; must run on the engine thread.
     pub fn new() -> Views {
