@@ -1,0 +1,16 @@
+{
+  "name": "jse",
+  "id": "dev.jse.editor",
+  "version": "0.12.3",
+  "build": 1,
+  "rust": ".",
+  "root": "App",
+  "appearance": "system",
+  "fileTypes": [
+    {
+      "name": "Config",
+      "extensions": ["json", "jsonc", "yaml", "yml", "toml"],
+      "mimeTypes": ["application/json", "application/yaml", "application/toml", "application/x-yaml"]
+    }
+  ]
+}

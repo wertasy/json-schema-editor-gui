@@ -1,0 +1,43 @@
+[package]
+name = "json-schema-editor-gui"
+version = "0.12.3"
+edition = "2024"
+description = "Native Shell GUI front end for the jse schema-driven config editor"
+license = "MIT"
+repository = "https://github.com/wertasy/json-schema-editor-gui"
+
+[lib]
+name = "jse_gui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "jse-gui"
+path = "src/main.rs"
+
+[dependencies]
+json-schema-editor = { version = "=0.12.3", default-features = false }
+nsh-core = "=0.7.0"
+nsh-base = "=0.7.0"
+
+# Desktop platform backends mounted by the jse-gui binary; the Android and
+# iOS packages link the android/apple backends through the nsh runners.
+[target.'cfg(target_os = "linux")'.dependencies]
+nsh-platform-linux = { version = "=0.7.0", default-features = false, features = ["shader", "editor", "emoji-picker", "highlight", "math", "plot", "rich-editor", "term", "websocket", "updater", "svg"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nsh-platform-macos = { version = "=0.7.0", optional = true, default-features = false, features = ["shader", "editor", "emoji-picker", "highlight", "math", "plot", "rich-editor", "term", "websocket", "updater", "svg"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+nsh-platform-windows = { version = "=0.7.0", optional = true, default-features = false, features = ["shader", "editor", "emoji-picker", "highlight", "math", "plot", "rich-editor", "term", "websocket", "updater", "svg", "net"] }
+
+[features]
+default = []
+macos = ["dep:nsh-platform-macos"]
+windows = ["dep:nsh-platform-windows"]
+
+# json-schema-editor's `tui` feature stays off: this front end replaces it.
+[package.metadata.notes]
+front-end = "Native Shell"
+
+[profile.release]
+strip = true
